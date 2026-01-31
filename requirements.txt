@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+torch
+torchvision
+opencv-python
+numpy
+pillow
+openai-whisper
+python-multipart
+reportlab
+pydub

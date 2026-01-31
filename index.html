@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Omni Health AI System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        .box{
+            background:white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 10px;
+        }
+
+        button{
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+        }                                                           
+    </style>
+</head>
+</html>
+
+<div class="box">
+    <h2>Omni Health AI System</h2>
+    <input type="file" id="xray">
+    <button onclick="uploadXray()">Analyze X-ray</button>
+
+    <h4>upload voice</h4>
+    <input type="file" id="voice">
+    <button onclick="uploadvoice()"></button>Analyze voice</button>
+
+    <pre id="output"></pre>
+</div>
+
+<script>
+async function uploadXray(){
+    let file = document.getElementById("xray").files[0];
+    let form = new FormData();
+    form.append("file", file);
+
+    let response = await fetch("http://127.0.0.1:8000/upload", {
+        method: "POST",
+        body: form
+    });
+
+    let data = await response.json();
+    document.getElementById("output").innerText = JSON.stringify(data, null,2);
+}
+
+async function uploadvoice(){
+    let file = document.getElementById("voice").files[0];
+    let from = new FormData();
+    form.append("file", file);
+
+    let response = await fetch("http://127.0.0.1:8000/upload_voice", {
+        method: "POST",
+        bpdy: form
+});
+
+let data = await response.json();
+document.getElementById("output").innerText = JSON.stringify(data, null, 2);
+}
+</script>
+
+</body>
+</html>
